@@ -65,9 +65,26 @@ def build_ml_table():
             "age", "height", "weight", "won_medal"]
     return athletes[cols]
 
+def load_teams():
+    return _csv("teams")
+
+
+def build_team_table():
+    """One row per team with a 0/1 label: did the team win a medal?"""
+    teams = load_teams()
+    teams = teams[teams["current"].astype(str).str.lower() == "true"].copy()
+    medallists = load_medallists()
+    won = set(medallists["code_team"].dropna().astype(str))
+    teams["won_medal"] = teams["code"].astype(str).isin(won).astype(int)
+    cols = ["code", "team", "team_gender", "country_code", "discipline",
+            "num_athletes", "num_coaches", "won_medal"]
+    return teams[cols]
 
 if __name__ == "__main__":
     t = build_ml_table()
     print(t.shape)
     print(t["won_medal"].value_counts())
     print(t.isna().sum())
+
+
+
