@@ -1,11 +1,3 @@
-"""Hyperparameter sweep for Gradient Boosting (same style as sweep_random_forest.py).
-
-    python -m src.sweep_gb
-
-Runs 20 random trials. Each trial is scored by 5-fold CV on the training set
-(val_pr_auc); the test set is never used here. When it finishes, copy the best
-values from the W&B sweep page into CONFIG in train_gb.py and re-run train_gb.py.
-"""
 import wandb
 
 from src.features import get_split

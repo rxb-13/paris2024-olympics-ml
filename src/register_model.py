@@ -1,8 +1,3 @@
-"""Link a logged model artifact to the W&B Model Registry and give it the alias `production`.
-
-Usage (from the repo root): the artifact name of the WINNING model and its version
-    python -m src.register_model dream-team-gradient-boosting v1
-"""
 import sys
 
 import wandb

@@ -1,8 +1,3 @@
-"""Download the winning model from W&B and save the two files the app loads:
-models/final_model.joblib and models/final_model_meta.json
-
-Usage: python -m src.export_final_model dream-team-gradient-boosting v1
-"""
 import json
 import shutil
 import sys

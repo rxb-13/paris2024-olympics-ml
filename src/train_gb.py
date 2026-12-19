@@ -1,20 +1,3 @@
-"""Gradient Boosting for the Dream Team Predictor (does a team win a medal?).
-
-Built to mirror src/train_random_forest.py so the two models are compared fairly:
-same split (features.get_split), same preprocessing, same 5-fold CV on the
-training set, same threshold rule and metric functions (imported from the RF file),
-same W&B entity / project / metric names.
-
-The only intended differences are the model itself and how imbalance is handled:
-GradientBoostingClassifier has no class_weight, so it is fitted with balanced
-sample weights instead (the same effect as class_weight="balanced").
-
-Run from the repo root:
-    python -m src.train_gb                       # uses CONFIG below
-    python -m src.train_gb --baseline            # scikit-learn defaults (gb-baseline)
-    python -m src.train_gb --sweep <sweep_id>    # picks the sweep's best config by itself
-    python -m src.train_gb --register            # also link the model in the W&B registry
-"""
 import argparse
 import json
 import time
