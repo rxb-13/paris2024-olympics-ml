@@ -1,0 +1,38 @@
+{
+  "model_name": "dream-team-gradient-boosting",
+  "artifact": "r-taleb-esi/paris2024-olympics/dream-team-gradient-boosting:v1",
+  "run": "gb-tuned",
+  "threshold": 0.6500937687861021,
+  "val": {
+    "pr_auc": 0.44203932183039607,
+    "roc_auc": 0.6696425781860218,
+    "f1": 0.4307692307692308,
+    "precision": 0.5153374233128835,
+    "recall": 0.3700440528634361
+  },
+  "test": {
+    "pr_auc": 0.4357977812061564,
+    "roc_auc": 0.6822244289970208,
+    "f1": 0.3617021276595745,
+    "precision": 0.4594594594594595,
+    "recall": 0.2982456140350877
+  },
+  "test_positive_rate": 0.21189591078066913,
+  "features": {
+    "categorical": [
+      "team_gender",
+      "discipline",
+      "country_code"
+    ],
+    "numeric": [
+      "num_athletes",
+      "num_coaches"
+    ]
+  },
+  "target": "won_medal",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "exported": "2026-12-19"
+}

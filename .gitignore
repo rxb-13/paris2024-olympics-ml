@@ -182,3 +182,6 @@ cython_debug/
 wandb/
 *.pkl
 *.joblib
+# the final model is the only model file we commit (the app loads it)
+!models/final_model.joblib
+models/_download/
