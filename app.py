@@ -41,4 +41,4 @@ if __name__ == "__main__":
         load_model()  
     except Exception as e:  
         print("model warm-up failed:", e)
-    demo.launch()
+     demo.launch(share=True)

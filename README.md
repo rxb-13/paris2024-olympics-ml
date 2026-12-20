@@ -72,7 +72,19 @@ A random guesser has a PR-AUC of about 0.21. The tuned Random Forest scores high
     ├── dashboard/          # one module per tab
     ├── filters.py
     ├── data_utils.py
-    └── <training, export and monitoring scripts>
+    ├── features.py
+    ├── charts.py
+    ├── explain.py
+    ├── export_final_model.py
+    ├── log_dataset.py
+    ├── log_loss_curves.py
+    ├── model_loader.py
+    ├── register_model.py
+    ├── shap_final_model.py
+    ├── train_gb.py
+    ├── train_random_forest.py
+    ├── sweep_gb.py
+    └── sweep_random_forest.py
 ```
 
 ## Run it locally
