@@ -6,6 +6,14 @@ from src.charts import MEDAL_COLORS, empty_fig, style
 from src.filters import MEDAL_TYPES, apply_filters
 
 TOP_N = 12
+_CONTINENTS = {
+    "Africa": "ALG ANG BDI BEN BOT BUR CAF CGO CHA CIV CMR COD COM CPV DJI EGY ERI ESW SWZ ETH GAB GAM GBS GEQ GHA GUI KEN LBA LBR LES MAD MAR MAW MLI MOZ MRI MTN NAM NGR NIG RSA RWA SEN SEY SLE SOM SSD STP SUD TAN TOG TUN UGA ZAM ZIM",
+    "Americas": "ANT ARG ARU BAH BAR BER BIZ BOL BRA CAN CAY CHI COL CRC CUB DMA DOM ECU ESA GRN GUA GUY HAI HON ISV IVB JAM LCA MEX NCA PAN PAR PER PUR SKN SUR TTO URU USA VEN VIN",
+    "Asia": "AFG BAN BHU BRN BRU CAM CHN HKG INA IND IRI IRQ JOR JPN KAZ KGZ KOR KSA KUW LAO LBN MAC MAS MDV MGL MYA NEP OMA PAK PHI PLE PRK QAT SGP SIN SRI SYR THA TJK TKM TLS TPE UAE UZB VIE YEM",
+    "Europe": "ALB AND ARM AUT AZE BEL BIH BLR BUL CRO CYP CZE DEN ESP EST FIN FRA GBR GEO GER GRE HUN IRL ISL ISR ITA KOS LAT LIE LTU LUX MDA MKD MLT MNE MON NED NOR POL POR ROU RUS SMR SRB SUI SVK SLO SWE TUR UKR",
+    "Oceania": "ASA AUS COK FIJ FSM GUM KIR MHL NRU NZL PLW PNG SAM SOL TGA TUV VAN",
+}
+CONTINENT = {code: name for name, codes in _CONTINENTS.items() for code in codes.split()}
 
 # Plotly draws maps with ISO-3 codes, but Olympic (NOC) codes differ for some countries.
 NOC_TO_ISO3 = {
@@ -55,14 +63,15 @@ def medal_map(f) -> go.Figure:
 def medal_hierarchy(f) -> go.Figure:
     if f.medals.empty:
         return empty_fig("No medals for this selection", height=520)
-    d = f.medals.groupby(["discipline", "country", "medal"]).size().reset_index(name="n")
+    m = f.medals.assign(continent=f.medals["country_code"].map(CONTINENT).fillna("Other"))
+    d = m.groupby(["continent", "country", "discipline", "medal"]).size().reset_index(name="n")
     fig = px.treemap(
-        d, path=[px.Constant("All medals"), "discipline", "country", "medal"], values="n",
-        color="medal", color_discrete_map={"(?)": "#DCE6F4", **MEDAL_COLORS})
+        d, path=[px.Constant("All medals"), "continent", "country", "discipline", "medal"],
+        values="n", color="medal", color_discrete_map={"(?)": "#DCE6F4", **MEDAL_COLORS})
     fig.update_traces(maxdepth=3, root_color="#F3F6FB",
                       hovertemplate="%{label}<br>%{value} medals<extra></extra>")
     fig.update_layout(showlegend=False)
-    return style(fig, "Medal hierarchy (click a sport to zoom)", height=520)
+    return style(fig, "Medal hierarchy: continent > country > sport > medal (click to zoom)", height=520)
 
 
 def grouped_bars(f) -> go.Figure:
@@ -96,6 +105,9 @@ def build(filters):
 
 
 if __name__ == "__main__":
-    t = _by_country(apply_filters())
+    f = apply_filters()
+    t = _by_country(f)
     print("countries with medals:", len(t), "| total medals:", int(t["Total"].sum()))
     print(t.sort_values("Total", ascending=False).head(5).to_string(index=False))
+    unknown = sorted(set(f.medals.loc[~f.medals["country_code"].isin(CONTINENT), "country_code"]))
+    print("codes not in the continent table:", unknown)
