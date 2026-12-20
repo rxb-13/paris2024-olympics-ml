@@ -1,6 +1,6 @@
 import gradio as gr
 
-from src.dashboard import tab1_overview, tab3_athletes, tab5_ai
+from src.dashboard import tab1_overview, tab2_countries, tab3_athletes, tab4_schedule,tab5_ai
 from src.filters import MEDAL_TYPES, country_choices, sport_choices
 
 with gr.Blocks(title="Paris 2024 Olympics Explorer") as demo:
@@ -21,11 +21,11 @@ with gr.Blocks(title="Paris 2024 Olympics Explorer") as demo:
         with gr.Tab("Overview"):
             wiring += tab1_overview.build(filters)
         with gr.Tab("Global & continental"):
-            gr.Markdown("Tab 2: choropleth map, medal hierarchy, grouped bars. *(teammate)*")
+            wiring += tab2_countries.build(filters)
         with gr.Tab("Athletes"):
             wiring += tab3_athletes.build(filters)
         with gr.Tab("Arena & schedule"):
-            gr.Markdown("Tab 4: schedule timeline and Paris venue map. *(teammate)*")
+            wiring += tab4_schedule.build(filters)
         with gr.Tab("AI predictor"):
             wiring += tab5_ai.build(filters)
 

@@ -52,7 +52,8 @@ def _verdict_html(score, thr, source, version, pair_seen, base_rate) -> str:
     head = "Likely to win a medal" if likely else "Unlikely to win a medal"
     mark = "▲" if likely else "▼"
     notes = [
-        f"Decision threshold: <b>{thr:.2f}</b> (the cut-off with the best F1 score in cross-validation).",
+        f"The score <b>{score:.1%}</b> is {'above' if likely else 'below'} the decision threshold "
+        f"<b>{thr:.0%}</b> (the cut-off with the best F1 score in cross-validation).",
         f"In the Paris 2024 data, <b>{base_rate:.0%}</b> of teams won a medal.",
         "The model is trained with class weights, so read the score as a ranking, not as a literal chance.",
     ]
@@ -135,8 +136,9 @@ def build(filters=None):
 
     gr.Markdown("### Dream Team medal predictor\n"
                 f"Describe a team and the model estimates whether it wins a medal. It was trained on "
-                f"{o['n_teams']:,} Paris 2024 teams and is loaded from the W&B Model Registry "
-                "(alias `production`). The global filters do not apply here.")
+                f"{o['n_teams']:,} Paris 2024 teams. It is the tuned Gradient Boosting model "
+                "registered in W&B (alias `production`); the app loads an exported copy of it. "
+                "The global filters do not apply here.")
     with gr.Row():
         with gr.Column(scale=1):
             gender = gr.Radio(o["genders"], value=o["genders"][0][1], label="Team gender")
