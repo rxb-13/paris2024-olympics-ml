@@ -38,7 +38,7 @@ with gr.Blocks(title="Paris 2024 Olympics Explorer") as demo:
 if __name__ == "__main__":
     try:
         from src.model_loader import load_model
-        load_model()  
-    except Exception as e:  
+        load_model()
+    except Exception as e:
         print("model warm-up failed:", e)
-     demo.launch(share=True)
+    demo.launch(share=True)
