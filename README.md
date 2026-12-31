@@ -2,9 +2,9 @@
 
 An interactive analytics dashboard and a medal-prediction model for the Paris 2024 Summer Games, built with **Gradio** and tracked end to end with **Weights & Biases**.
 
-- **Live app:**  https://f5617cac924e9857c4.gradio.live
+- **Live app:**  https://paris2024-olympics-ml-afon.onrender.com/
 - **W&B project:** https://forge.coreweave.com/wandb/r-taleb-esi/paris2024-olympics
-- **Demo video:** <video link>
+- **Demo video:** https://drive.google.com/file/d/16EPay5MunJjg9TB1cho7M9DSjbVj30Eo/view?usp=sharing
 - **Dataset:** [Paris 2024 Olympic Summer Games (Kaggle)](https://www.kaggle.com/datasets/piterfm/paris-2024-olympic-summer-games)
 
 ![Overview](assets/overview.png)
