@@ -1,4 +1,5 @@
 import gradio as gr
+import os
 
 from src.dashboard import tab1_overview, tab2_countries, tab3_athletes, tab4_schedule,tab5_ai
 from src.filters import MEDAL_TYPES, country_choices, sport_choices
@@ -41,4 +42,7 @@ if __name__ == "__main__":
         load_model()
     except Exception as e:
         print("model warm-up failed:", e)
-    demo.launch(share=True)
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860)),
+    )
